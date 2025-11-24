@@ -35,6 +35,10 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+._*
+.DS_Store?
+.Spotlight-V100
+.Trashes
 
 # Build artifacts
 build/
