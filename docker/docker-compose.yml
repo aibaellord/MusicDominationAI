@@ -1,0 +1,177 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: aurora_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: aurora_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: aurora
+      POSTGRES_PASSWORD: aurora_pass
+      POSTGRES_DB: aurora_db
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aurora"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:RELEASE.2024-01-16T16-07-38Z
+    container_name: aurora_minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 3
+
+  fastapi:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: aurora_api
+    restart: unless-stopped
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://aurora:aurora_pass@postgres:5432/aurora_db
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - MINIO_BUCKET=aurora-audio
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+    volumes:
+      - ..:/app:cached
+      - model-cache:/app/models
+      - feature-cache:/app/data/features
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    container_name: aurora_worker
+    restart: unless-stopped
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://aurora:aurora_pass@postgres:5432/aurora_db
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - PYTHONUNBUFFERED=1
+      - CELERY_LOG_LEVEL=INFO
+      - CELERY_CONCURRENCY=4
+    volumes:
+      - ..:/app:cached
+      - model-cache:/app/models
+      - feature-cache:/app/data/features
+    depends_on:
+      - redis
+      - postgres
+      - minio
+      - fastapi
+
+  worker-gpu:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker.gpu
+    container_name: aurora_worker_gpu
+    restart: unless-stopped
+    environment:
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://aurora:aurora_pass@postgres:5432/aurora_db
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=minioadmin
+      - MINIO_SECRET_KEY=minioadmin
+      - PYTHONUNBUFFERED=1
+      - CELERY_LOG_LEVEL=INFO
+      - CELERY_CONCURRENCY=2
+      - CUDA_VISIBLE_DEVICES=0
+    volumes:
+      - ..:/app:cached
+      - model-cache:/app/models
+      - feature-cache:/app/data/features
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    depends_on:
+      - redis
+      - postgres
+      - minio
+      - fastapi
+    profiles:
+      - gpu
+
+  flower:
+    image: mher/flower:2.0.1
+    container_name: aurora_flower
+    restart: unless-stopped
+    command: flower --broker=redis://redis:6379/0 --port=5555 --broker_api=redis://redis:6379/0
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+
+volumes:
+  redis-data:
+    driver: local
+  pg-data:
+    driver: local
+  minio-data:
+    driver: local
+  model-cache:
+    driver: local
+  feature-cache:
+    driver: local
+
+networks:
+  default:
+    name: aurora-network
+    driver: bridge
+

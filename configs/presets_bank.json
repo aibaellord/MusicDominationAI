@@ -1,0 +1,237 @@
+{
+  "presets": [
+    {
+      "id": "rock_power",
+      "name": "Rock Power",
+      "category": "full_mix",
+      "description": "Aggressive rock preset with strong low-end and presence",
+      "target_emotion": [0.6, 0.9, 0.8, 0.7],
+      "config": {
+        "mix_gain": 1.0,
+        "comp_ratio": 4.0,
+        "comp_threshold": -10.0,
+        "fractal_eq_scale": 0.7,
+        "reverb_wet": 0.18,
+        "delay_feedback": 0.28
+      }
+    },
+    {
+      "id": "pop_radio_plus",
+      "name": "Pop Radio+",
+      "category": "full_mix",
+      "description": "Shiny vocals and tight low-end for pop radio",
+      "target_emotion": [0.8, 0.7, 0.5, 0.9],
+      "config": {
+        "mix_gain": 0.5,
+        "comp_ratio": 3.2,
+        "comp_threshold": -11.0,
+        "fractal_eq_scale": 0.6,
+        "reverb_wet": 0.16,
+        "delay_feedback": 0.22
+      }
+    },
+    {
+      "id": "hiphop_punch",
+      "name": "Hip-Hop Punch",
+      "category": "electronic",
+      "description": "Punchy drums and weighty bass",
+      "target_emotion": [0.6, 0.8, 0.6, 0.8],
+      "config": {
+        "mix_gain": 1.2,
+        "comp_ratio": 3.8,
+        "comp_threshold": -9.0,
+        "fractal_eq_scale": 0.7,
+        "reverb_wet": 0.1,
+        "delay_feedback": 0.3
+      }
+    },
+    {
+      "id": "jazz_warm",
+      "name": "Jazz Warm",
+      "category": "instrumental",
+      "description": "Warmth and clarity for acoustic jazz ensembles",
+      "target_emotion": [0.7, 0.4, 0.3, 0.9],
+      "config": {
+        "mix_gain": -0.2,
+        "comp_ratio": 2.0,
+        "comp_threshold": -14.0,
+        "fractal_eq_scale": 0.4,
+        "reverb_wet": 0.22,
+        "delay_feedback": 0.18
+      }
+    },
+    {
+      "id": "classical_grandeur",
+      "name": "Classical Grandeur",
+      "category": "instrumental",
+      "description": "Wide dynamics with natural spatial depth",
+      "target_emotion": [0.8, 0.3, 0.2, 0.95],
+      "config": {
+        "mix_gain": -0.5,
+        "comp_ratio": 1.8,
+        "comp_threshold": -16.0,
+        "fractal_eq_scale": 0.3,
+        "reverb_wet": 0.35,
+        "delay_feedback": 0.2
+      }
+    },
+    {
+      "id": "podcast_voice",
+      "name": "Podcast Voice",
+      "category": "speech",
+      "description": "Clear speech with consistent loudness",
+      "target_emotion": [0.6, 0.3, 0.2, 0.9],
+      "config": {
+        "mix_gain": 0.0,
+        "comp_ratio": 2.2,
+        "comp_threshold": -14.0,
+        "fractal_eq_scale": 0.3,
+        "reverb_wet": 0.05,
+        "delay_feedback": 0.0
+      }
+    },
+    {
+      "id": "edm_festival",
+      "name": "EDM Festival",
+      "category": "electronic",
+      "description": "Massive drops and crisp highs",
+      "target_emotion": [0.7, 0.95, 0.7, 0.85],
+      "config": {
+        "mix_gain": 1.5,
+        "comp_ratio": 4.2,
+        "comp_threshold": -9.0,
+        "fractal_eq_scale": 0.8,
+        "reverb_wet": 0.14,
+        "delay_feedback": 0.35
+      }
+    },
+    {
+      "id": "vocal_clean",
+      "name": "Clean Vocal",
+      "category": "vocals",
+      "description": "Optimized for clean, professional vocal recordings",
+      "target_emotion": [0.7, 0.5, 0.3, 0.9],
+      "config": {
+        "mix_gain": 0.5,
+        "comp_ratio": 3.0,
+        "comp_threshold": -10.0,
+        "fractal_eq_scale": 0.6,
+        "reverb_wet": 0.15,
+        "delay_feedback": 0.2
+      }
+    },
+    {
+      "id": "vocal_aggressive",
+      "name": "Aggressive Vocal",
+      "category": "vocals",
+      "description": "High-energy, punchy vocal processing",
+      "target_emotion": [0.4, 0.9, 0.8, 0.7],
+      "config": {
+        "mix_gain": 1.2,
+        "comp_ratio": 4.5,
+        "comp_threshold": -8.0,
+        "fractal_eq_scale": 0.8,
+        "reverb_wet": 0.1,
+        "delay_feedback": 0.3
+      }
+    },
+    {
+      "id": "instrumental_ambient",
+      "name": "Ambient Instrumental",
+      "category": "instrumental",
+      "description": "Atmospheric, spacious instrumental mix",
+      "target_emotion": [0.6, 0.3, 0.2, 0.8],
+      "config": {
+        "mix_gain": -0.5,
+        "comp_ratio": 2.0,
+        "comp_threshold": -14.0,
+        "fractal_eq_scale": 0.4,
+        "reverb_wet": 0.4,
+        "delay_feedback": 0.5
+      }
+    },
+    {
+      "id": "instrumental_energetic",
+      "name": "Energetic Instrumental",
+      "category": "instrumental",
+      "description": "High-energy, driving instrumental track",
+      "target_emotion": [0.8, 0.9, 0.7, 0.8],
+      "config": {
+        "mix_gain": 1.0,
+        "comp_ratio": 3.5,
+        "comp_threshold": -10.0,
+        "fractal_eq_scale": 0.7,
+        "reverb_wet": 0.2,
+        "delay_feedback": 0.25
+      }
+    },
+    {
+      "id": "full_mix_balanced",
+      "name": "Balanced Full Mix",
+      "category": "full_mix",
+      "description": "Well-balanced full mix with all elements",
+      "target_emotion": [0.6, 0.6, 0.5, 0.8],
+      "config": {
+        "mix_gain": 0.0,
+        "comp_ratio": 2.5,
+        "comp_threshold": -12.0,
+        "fractal_eq_scale": 0.5,
+        "reverb_wet": 0.25,
+        "delay_feedback": 0.3
+      }
+    },
+    {
+      "id": "full_mix_radio",
+      "name": "Radio-Ready Mix",
+      "category": "full_mix",
+      "description": "Optimized for radio and streaming platforms",
+      "target_emotion": [0.7, 0.7, 0.6, 0.9],
+      "config": {
+        "mix_gain": 0.3,
+        "comp_ratio": 3.0,
+        "comp_threshold": -11.0,
+        "fractal_eq_scale": 0.6,
+        "reverb_wet": 0.2,
+        "delay_feedback": 0.25
+      }
+    },
+    {
+      "id": "acoustic_intimate",
+      "name": "Intimate Acoustic",
+      "category": "acoustic",
+      "description": "Warm, intimate acoustic recording",
+      "target_emotion": [0.7, 0.4, 0.3, 0.85],
+      "config": {
+        "mix_gain": -0.2,
+        "comp_ratio": 2.2,
+        "comp_threshold": -13.0,
+        "fractal_eq_scale": 0.5,
+        "reverb_wet": 0.3,
+        "delay_feedback": 0.2
+      }
+    },
+    {
+      "id": "electronic_punchy",
+      "name": "Punchy Electronic",
+      "category": "electronic",
+      "description": "Punchy, modern electronic production",
+      "target_emotion": [0.7, 0.9, 0.7, 0.85],
+      "config": {
+        "mix_gain": 1.5,
+        "comp_ratio": 4.0,
+        "comp_threshold": -9.0,
+        "fractal_eq_scale": 0.8,
+        "reverb_wet": 0.15,
+        "delay_feedback": 0.35
+      }
+    }
+  ],
+  "categories": [
+    "vocals",
+    "instrumental",
+    "full_mix",
+    "acoustic",
+    "electronic"
+  ]
+}
+

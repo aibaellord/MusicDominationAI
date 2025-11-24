@@ -1,0 +1,238 @@
+openapi: 3.0.0
+info:
+  title: AuroraMaximus API
+  description: Advanced AI-Powered Music Production System API
+  version: 1.0.0
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.auroramaximus.com
+    description: Production server
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      description: Check API health status
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  service:
+                    type: string
+                    example: AuroraMaximus API
+                  timestamp:
+                    type: string
+                    format: date-time
+                  version:
+                    type: string
+                    example: 1.0.0
+
+  /ingest:
+    post:
+      summary: Upload and ingest audio file
+      description: Upload an audio file for processing. Supported formats: WAV, FLAC, MP3
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                project_id:
+                  type: string
+                  description: Optional project ID
+      responses:
+        '200':
+          description: File uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResponse'
+        '400':
+          description: Invalid file type or format
+        '500':
+          description: Server error
+
+  /takes/{take_id}:
+    get:
+      summary: Get take information
+      description: Retrieve information about a processed take
+      parameters:
+        - name: take_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Take information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TakeInfo'
+        '404':
+          description: Take not found
+
+  /optimize:
+    post:
+      summary: Start optimization job
+      description: Start an optimization job to find optimal mix/master parameters
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OptimizationRequest'
+      responses:
+        '200':
+          description: Optimization job started
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OptimizationResponse'
+
+  /master:
+    post:
+      summary: Start mastering job
+      description: Master optimized audio with device-specific settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasteringRequest'
+      responses:
+        '200':
+          description: Mastering job started
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  job_id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                    example: queued
+
+components:
+  schemas:
+    IngestResponse:
+      type: object
+      properties:
+        take_id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        status:
+          type: string
+          example: queued
+        message:
+          type: string
+
+    TakeInfo:
+      type: object
+      properties:
+        take_id:
+          type: string
+          format: uuid
+        filename:
+          type: string
+        status:
+          type: string
+        quality_score:
+          type: number
+          format: float
+        emotion_vector:
+          type: array
+          items:
+            type: number
+        duration:
+          type: number
+          format: float
+        sample_rate:
+          type: integer
+
+    OptimizationRequest:
+      type: object
+      required:
+        - project_id
+        - take_ids
+      properties:
+        project_id:
+          type: string
+          format: uuid
+        take_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        target_emotion:
+          type: array
+          items:
+            type: number
+          description: "[valence, arousal, tension, clarity]"
+          default: [0.5, 0.5, 0.5, 0.5]
+        max_iterations:
+          type: integer
+          minimum: 50
+          maximum: 1000
+          default: 250
+        parallel_workers:
+          type: integer
+          minimum: 1
+          maximum: 32
+          default: 8
+
+    OptimizationResponse:
+      type: object
+      properties:
+        job_id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          example: queued
+        estimated_duration_seconds:
+          type: number
+          format: float
+
+    MasteringRequest:
+      type: object
+      required:
+        - project_id
+        - optimized_audio_path
+      properties:
+        project_id:
+          type: string
+          format: uuid
+        optimized_audio_path:
+          type: string
+        target_format:
+          type: string
+          enum: [wav, flac, mp3]
+          default: wav
+        target_lufs:
+          type: number
+          format: float
+          minimum: -20.0
+          maximum: -6.0
+          default: -14.0
+        device_profile:
+          type: string
+          description: Device profile name (e.g., spotify, youtube, iphone)
+

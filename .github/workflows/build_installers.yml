@@ -1,0 +1,139 @@
+name: Build Installers
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller PyQt6 fastapi uvicorn pydantic
+          brew install create-dmg || true
+      
+      - name: Build macOS app
+        run: |
+          cd installers/macos
+          bash build_macos.sh
+      
+      - name: Create .pkg installer
+        run: |
+          cd installers/macos
+          bash create_pkg.sh
+      
+      - name: Create .dmg installer
+        run: |
+          cd installers/macos
+          bash create_dmg.sh
+      
+      - name: Upload macOS artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: macos-installers
+          path: |
+            build/macos/*.pkg
+            build/macos/*.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install pyinstaller PyQt6 fastapi uvicorn pydantic
+      
+      - name: Install Inno Setup
+        run: |
+          choco install innosetup -y || true
+      
+      - name: Build Windows executable
+        run: |
+          cd installers\windows
+          build_windows.bat
+      
+      - name: Build Windows installer
+        run: |
+          cd installers\windows
+          build_installer.bat
+      
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: windows-installers
+          path: build/windows/*.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+      
+      - name: Install dependencies
+        run: |
+          pip install buildozer
+          sudo apt-get update
+          sudo apt-get install -y git unzip openjdk-11-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v2
+      
+      - name: Build Android APK
+        run: |
+          cd installers/android
+          bash build_apk.sh
+      
+      - name: Sign Android APK
+        run: |
+          cd installers/android
+          bash sign_apk.sh
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      
+      - name: Upload Android artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: android-installers
+          path: build/android/*.apk
+
+  create-release:
+    needs: [build-macos, build-windows, build-android]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Download all artifacts
+        uses: actions/download-artifact@v3
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            macos-installers/*
+            windows-installers/*
+            android-installers/*
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+

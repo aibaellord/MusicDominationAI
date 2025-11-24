@@ -1,0 +1,51 @@
+{
+  "project_name": "AuroraMaximus",
+  "version": "1.0.0",
+  "coding_standards": {
+    "python": {
+      "style": "PEP 8",
+      "line_length": 100,
+      "type_hints": "required",
+      "docstrings": "google_style"
+    },
+    "cpp": {
+      "style": "Google C++ Style Guide",
+      "indentation": "spaces",
+      "spaces_per_indent": 2
+    }
+  },
+  "audio_settings": {
+    "default_sample_rate": 48000,
+    "default_bit_depth": 24,
+    "default_channels": 2,
+    "target_lufs": -14.0,
+    "max_peak_db": -0.1
+  },
+  "ai_settings": {
+    "default_max_iterations": 250,
+    "default_parallel_workers": 8,
+    "model_cache_enabled": true,
+    "gpu_enabled": true
+  },
+  "optimization": {
+    "min_iterations": 50,
+    "max_iterations": 1000,
+    "default_iterations": 250,
+    "surrogate_model": "gaussian_process",
+    "acquisition_function": "upper_confidence_bound"
+  },
+  "processing": {
+    "max_file_size_mb": 500,
+    "supported_formats": ["wav", "flac", "mp3"],
+    "timeout_seconds": 3600
+  },
+  "defaults": {
+    "normalization_method": "lufs",
+    "compression_enabled": true,
+    "multiband_compression": true,
+    "psychoacoustic_optimization": true,
+    "fractal_timing": true,
+    "golden_ratio_placement": true
+  }
+}
+

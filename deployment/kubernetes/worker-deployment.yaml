@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auroramaximus-worker
+  labels:
+    app: auroramaximus
+    component: worker
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: auroramaximus
+      component: worker
+  template:
+    metadata:
+      labels:
+        app: auroramaximus
+        component: worker
+    spec:
+      containers:
+      - name: worker
+        image: auroramaximus/worker:latest
+        env:
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: auroramaximus-config
+              key: redis_url
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: auroramaximus-secrets
+              key: database_url
+        - name: CELERY_CONCURRENCY
+          value: "4"
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "1000m"
+          limits:
+            memory: "4Gi"
+            cpu: "4000m"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auroramaximus-worker-gpu
+  labels:
+    app: auroramaximus
+    component: worker-gpu
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auroramaximus
+      component: worker-gpu
+  template:
+    metadata:
+      labels:
+        app: auroramaximus
+        component: worker-gpu
+    spec:
+      containers:
+      - name: worker-gpu
+        image: auroramaximus/worker-gpu:latest
+        env:
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: auroramaximus-config
+              key: redis_url
+        - name: CUDA_VISIBLE_DEVICES
+          value: "0"
+        resources:
+          requests:
+            memory: "4Gi"
+            cpu: "2000m"
+            nvidia.com/gpu: 1
+          limits:
+            memory: "8Gi"
+            cpu: "4000m"
+            nvidia.com/gpu: 1
+

@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+._*
+Thumbs.db
+
+# Build artifacts
+*.o
+*.a
+*.dylib
+*.dll
+*.exe
+build/
+cmake-build-*/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+
+# Logs
+*.log
+logs/
+crash_reports/
+
+# Audio files (large)
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.m4a
+!tests/**/*.wav  # Keep test audio files
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# User data
+user_feedback.json
+professional_reviews.json
+blind_ab_tests.json
+
+# Environment
+.env
+.env.local

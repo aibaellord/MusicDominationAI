@@ -1,0 +1,53 @@
+{
+  "dashboard": {
+    "title": "AuroraMaximus Monitoring",
+    "panels": [
+      {
+        "title": "API Request Rate",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[5m])",
+            "legendFormat": "{{method}} {{endpoint}}"
+          }
+        ]
+      },
+      {
+        "title": "Processing Job Queue Length",
+        "targets": [
+          {
+            "expr": "celery_queue_length",
+            "legendFormat": "Queue Length"
+          }
+        ]
+      },
+      {
+        "title": "Average Processing Time",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, processing_duration_seconds_bucket)",
+            "legendFormat": "p95 Processing Time"
+          }
+        ]
+      },
+      {
+        "title": "Model Inference Latency",
+        "targets": [
+          {
+            "expr": "model_inference_latency_ms",
+            "legendFormat": "{{model_name}}"
+          }
+        ]
+      },
+      {
+        "title": "Error Rate",
+        "targets": [
+          {
+            "expr": "rate(http_requests_total{status=~\"5..\"}[5m])",
+            "legendFormat": "5xx Errors"
+          }
+        ]
+      }
+    ]
+  }
+}
+

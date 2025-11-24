@@ -1,0 +1,5 @@
+"""
+Live performance processing stubs.
+"""
+
+

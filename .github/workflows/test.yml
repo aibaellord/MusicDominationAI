@@ -1,0 +1,34 @@
+name: Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+        pip install pytest
+    
+    - name: Run all tests
+      run: pytest tests/ -v
+    
+    - name: Run quality tests
+      run: pytest tests/quality/ -v
+    
+    - name: Run performance tests
+      run: pytest tests/performance/ -v
+

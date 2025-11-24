@@ -1,0 +1,68 @@
+name: Quality Gate
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+  push:
+    branches: [ main, develop ]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+        pip install pandas matplotlib librosa soundfile
+    
+    - name: Run AB/X Quality Tests
+      run: |
+        # Create test directories if they don't exist
+        mkdir -p test_audio/a test_audio/b || true
+        
+        # Run AB/X tests if test files exist
+        if [ -d "test_audio/a" ] && [ -d "test_audio/b" ] && [ "$(ls -A test_audio/a)" ] && [ "$(ls -A test_audio/b)" ]; then
+          python scripts/abx.py --dir-a test_audio/a --dir-b test_audio/b --out abx_results.csv --ci --quality-gate 0.85 --export-plots
+        else
+          echo "No test audio files found, skipping AB/X tests"
+        fi
+    
+    - name: Upload AB/X Results
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: abx-results
+        path: |
+          abx_results.csv
+          abx_results_plots.png
+        if-no-files-found: ignore
+    
+    - name: Quality Gate Check
+      run: |
+        if [ -f "abx_results.csv" ]; then
+          python -c "
+          import pandas as pd
+          import sys
+          df = pd.read_csv('abx_results.csv')
+          avg_quality = df['lufs_x'].abs().mean()
+          if avg_quality > 0.85:
+              print(f'ERROR: Quality gate failed. Average quality: {avg_quality:.3f} > 0.85')
+              sys.exit(1)
+          else:
+              print(f'Quality gate passed. Average quality: {avg_quality:.3f} <= 0.85')
+          "
+        else
+          echo "No AB/X results found, quality gate check skipped"
+        fi
+
+
+

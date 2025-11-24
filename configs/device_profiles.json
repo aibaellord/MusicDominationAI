@@ -1,0 +1,186 @@
+{
+  "profiles": {
+    "tiktok": {
+      "name": "TikTok",
+      "target_lufs": -16.0,
+      "comp_ratio": 3.2,
+      "comp_threshold": -10.0,
+      "comp_attack": 0.002,
+      "comp_release": 0.08,
+      "multiband": true,
+      "crossover_freqs": [200, 2000, 8000],
+      "eq_curve": {
+        "description": "Mobile-first loudness and presence"
+      }
+    },
+    "instagram": {
+      "name": "Instagram",
+      "target_lufs": -14.0,
+      "comp_ratio": 3.0,
+      "comp_threshold": -11.0,
+      "comp_attack": 0.002,
+      "comp_release": 0.1,
+      "multiband": true,
+      "crossover_freqs": [220, 2200, 9000],
+      "eq_curve": {
+        "description": "Mobile-optimized clarity"
+      }
+    },
+    "soundcloud": {
+      "name": "SoundCloud",
+      "target_lufs": -14.0,
+      "comp_ratio": 2.6,
+      "comp_threshold": -12.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.12,
+      "multiband": true,
+      "crossover_freqs": [180, 1800, 7000],
+      "eq_curve": {
+        "description": "Streaming-optimized balance"
+      }
+    },
+    "podcast": {
+      "name": "Podcast",
+      "target_lufs": -19.0,
+      "comp_ratio": 2.2,
+      "comp_threshold": -14.0,
+      "comp_attack": 0.005,
+      "comp_release": 0.12,
+      "multiband": false,
+      "eq_curve": {
+        "description": "Speech clarity"
+      }
+    },
+    "audiobook": {
+      "name": "Audiobook",
+      "target_lufs": -23.0,
+      "comp_ratio": 2.0,
+      "comp_threshold": -16.0,
+      "comp_attack": 0.006,
+      "comp_release": 0.15,
+      "multiband": false,
+      "eq_curve": {
+        "description": "Narration-optimized"
+      }
+    },
+    "gaming": {
+      "name": "Gaming",
+      "target_lufs": -12.0,
+      "comp_ratio": 2.8,
+      "comp_threshold": -11.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.1,
+      "multiband": true,
+      "crossover_freqs": [120, 1200, 6000],
+      "eq_curve": {
+        "description": "Impact and spatial clarity"
+      }
+    },
+    "spotify": {
+      "name": "Spotify",
+      "target_lufs": -14.0,
+      "comp_ratio": 2.5,
+      "comp_threshold": -12.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.1,
+      "multiband": true,
+      "crossover_freqs": [200, 2000, 8000],
+      "eq_curve": {
+        "description": "Spotify playback optimization"
+      }
+    },
+    "youtube": {
+      "name": "YouTube",
+      "target_lufs": -14.0,
+      "comp_ratio": 2.8,
+      "comp_threshold": -11.0,
+      "comp_attack": 0.002,
+      "comp_release": 0.08,
+      "multiband": true,
+      "crossover_freqs": [150, 1800, 7000],
+      "eq_curve": {
+        "description": "YouTube playback optimization"
+      }
+    },
+    "apple_music": {
+      "name": "Apple Music",
+      "target_lufs": -16.0,
+      "comp_ratio": 2.2,
+      "comp_threshold": -13.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.12,
+      "multiband": true,
+      "crossover_freqs": [200, 2000, 8000],
+      "eq_curve": {
+        "description": "Apple Music playback optimization"
+      }
+    },
+    "iphone": {
+      "name": "iPhone Speakers",
+      "target_lufs": -14.0,
+      "comp_ratio": 3.0,
+      "comp_threshold": -10.0,
+      "comp_attack": 0.002,
+      "comp_release": 0.1,
+      "multiband": true,
+      "crossover_freqs": [300, 2500, 10000],
+      "eq_curve": {
+        "description": "iPhone speaker optimization"
+      }
+    },
+    "car_stereo": {
+      "name": "Car Stereo",
+      "target_lufs": -12.0,
+      "comp_ratio": 2.5,
+      "comp_threshold": -12.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.15,
+      "multiband": true,
+      "crossover_freqs": [100, 1000, 5000],
+      "eq_curve": {
+        "description": "Car stereo optimization"
+      }
+    },
+    "club_system": {
+      "name": "Club Sound System",
+      "target_lufs": -6.0,
+      "comp_ratio": 3.5,
+      "comp_threshold": -8.0,
+      "comp_attack": 0.001,
+      "comp_release": 0.2,
+      "multiband": true,
+      "crossover_freqs": [80, 500, 3000, 12000],
+      "eq_curve": {
+        "description": "Club system optimization"
+      }
+    },
+    "vinyl": {
+      "name": "Vinyl Master",
+      "target_lufs": -12.0,
+      "comp_ratio": 2.0,
+      "comp_threshold": -14.0,
+      "comp_attack": 0.005,
+      "comp_release": 0.2,
+      "multiband": true,
+      "crossover_freqs": [200, 2000, 8000],
+      "eq_curve": {
+        "description": "Vinyl mastering curve"
+      }
+    },
+    "cd": {
+      "name": "CD Master",
+      "target_lufs": -14.0,
+      "comp_ratio": 2.5,
+      "comp_threshold": -12.0,
+      "comp_attack": 0.003,
+      "comp_release": 0.1,
+      "multiband": true,
+      "crossover_freqs": [200, 2000, 8000],
+      "eq_curve": {
+        "description": "CD mastering"
+      }
+    }
+  },
+  "default": "spotify"
+}
+

@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auroramaximus-api
+  labels:
+    app: auroramaximus
+    component: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: auroramaximus
+      component: api
+  template:
+    metadata:
+      labels:
+        app: auroramaximus
+        component: api
+    spec:
+      containers:
+      - name: api
+        image: auroramaximus/api:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: auroramaximus-config
+              key: redis_url
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: auroramaximus-secrets
+              key: database_url
+        - name: MINIO_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: auroramaximus-config
+              key: minio_endpoint
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "2000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auroramaximus-api
+spec:
+  selector:
+    app: auroramaximus
+    component: api
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 8000
+  type: LoadBalancer
+

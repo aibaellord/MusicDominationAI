@@ -1,0 +1,26 @@
+{
+  "user_preferences": {
+    "default_device_profile": "spotify",
+    "preferred_output_format": "wav",
+    "auto_normalize": true,
+    "auto_compress": true,
+    "quality_vs_speed": "balanced"
+  },
+  "ai_behavior": {
+    "aggressiveness": "moderate",
+    "creativity_level": "high",
+    "exploration_vs_exploitation": 0.6,
+    "prefer_emotion_match": true
+  },
+  "processing_preferences": {
+    "max_processing_time_minutes": 30,
+    "prefer_offline_processing": true,
+    "notification_on_completion": true
+  },
+  "output_preferences": {
+    "include_metadata": true,
+    "include_processing_report": true,
+    "save_intermediate_files": false
+  }
+}
+
