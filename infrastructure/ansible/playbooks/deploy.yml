@@ -1,0 +1,32 @@
+---
+# Ansible playbook for Ultimate System deployment
+- name: Deploy Ultimate System
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update system packages
+      apt:
+        update_cache: yes
+        upgrade: yes
+      when: ansible_os_family == "Debian"
+    
+    - name: Install Python
+      package:
+        name: python3
+        state: present
+    
+    - name: Install dependencies
+      pip:
+        requirements: requirements.txt
+    
+    - name: Copy application files
+      copy:
+        src: /path/to/application
+        dest: /opt/ultimate-system
+    
+    - name: Start application service
+      systemd:
+        name: ultimate-system
+        state: started
+        enabled: yes
+
